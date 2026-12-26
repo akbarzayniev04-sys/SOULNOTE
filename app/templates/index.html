@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SoulNote — ҳисларингизни юборинг</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="home"><div class="glow g1"></div><div class="glow g2"></div>
+<header class="nav"><a class="brand" href="/">♡ SoulNote</a><span>Ҳисларингизга қанот беринг</span></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">✦ YOUR FEELINGS, BEAUTIFULLY DELIVERED ✦</div><h1>Юракдан чиққан<br><em>ҳар бир сўз</em></h1><p>Севги изҳори, табрик ёки шахсий мактуб — мусиқа ва хотиралар билан безатилган махсус саҳифа яратинг.</p><div class="floating-heart">♡</div></section>
+<section class="card form-card"><div class="card-head"><div><small>01 / YOUR LETTER</small><h2>Мактуб яратиш</h2></div><span class="spark">✧</span></div>
+<form action="/create" method="post" enctype="multipart/form-data">
+<div class="grid"><label>Кимга? *<input name="recipient" maxlength="80" placeholder="Масалан, Азиза" required></label><label>Кимдан?<input name="sender" maxlength="80" placeholder="Исминиз"></label></div>
+<label>Мактуб сарлавҳаси *<input name="title" maxlength="120" placeholder="Сенга айтмоқчи бўлган гапларим..." required></label>
+<label>Мактуб тури<select name="kind"><option value="love">❤️ Севги изҳори</option><option value="birthday">🎂 Туғилган кун</option><option value="thanks">🌷 Миннатдорчилик</option><option value="personal">💌 Шахсий мактуб</option><option value="apology">🕊 Кечирим сўраш</option></select></label>
+<label>Дизайн мавзуси<select name="theme"><option value="rose">🌹 Rose — романтик</option><option value="night">🌙 Midnight — тунги осмон</option><option value="gold">✨ Gold — олтин</option><option value="lavender">🪻 Lavender — нозик</option></select></label>
+<label>Мактуб матни *<textarea name="message" rows="7" maxlength="12000" placeholder="Қалбингиздаги гапларни ёзинг..." required></textarea></label>
+<div class="grid"><label class="upload">📷 Расм қўшиш<input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif"><small>JPG, PNG, WEBP, GIF</small></label><label class="upload">🎵 Мусиқа ёки овоз<input type="file" name="audio" accept="audio/*"><small>MP3, WAV, OGG, M4A, WEBM · макс. 20 MB</small></label></div>
+<button class="primary" type="submit">Мактубни яратиш <span>→</span></button><p class="privacy">🔒 Мактуб махсус ҳавола орқали очилади. Ҳаволани фақат ишонган инсонингизга юборинг.</p>
+</form></section><footer>Made with ♡ by SoulNote</footer></main><script src="/static/app.js"></script></body></html>

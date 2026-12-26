@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ letter["title"] }} — SoulNote</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="letter-page theme-{{ letter['theme'] }}">
+
+    <div class="letter-glow"></div>
+    <div class="letter-stars"></div>
+    <div id="particles"></div>
+
+    <main class="letter-wrap">
+
+        <div class="letter-top">♡ SOULNOTE PRESENTS ♡</div>
+
+        <div class="envelope-scene">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-heart">♥</div>
+            </div>
+        </div>
+
+        <article class="letter-card">
+
+            <div class="seal">♥</div>
+
+            <div class="eyebrow">A LETTER FOR YOU</div>
+
+            <p class="to">Азиз {{ letter["recipient"] }},</p>
+
+            <h1>{{ letter["title"] }}</h1>
+
+            {% if letter["image"] %}
+            <img class="memory"
+                 src="/uploads/{{ letter['image'] }}"
+                 alt="Махсус хотира">
+            {% endif %}
+
+            <div class="message">{{ letter["message"] }}</div>
+
+            <div class="sign">— {{ letter["sender"] }} ♡</div>
+
+            {% if letter["audio"] %}
+            <audio id="backgroundMusic"
+                   autoplay
+                   loop
+                   playsinline
+                   preload="auto">
+                <source src="/uploads/{{ letter['audio'] }}">
+            </audio>
+            {% endif %}
+
+        </article>
+
+        <p class="made">
+            Бу мактуб сиз учун меҳр билан яратилди · SoulNote
+        </p>
+
+        <a class="secondary" href="/">
+            Ўз мактубингизни яратинг
+        </a>
+
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
