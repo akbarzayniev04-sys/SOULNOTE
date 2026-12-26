@@ -29,7 +29,7 @@ DB = DATA / "soulnote.db"
 
 BASE_URL = os.getenv(
     "BASE_URL",
-    "http://127.0.0.1:8010"
+    "https://soulnote.onrender.com"
 ).rstrip("/")
 
 MAX_MB = max(1, int(os.getenv("MAX_UPLOAD_MB", "20")))
@@ -531,3 +531,4 @@ async def http_error(request: Request, exc: HTTPException):
         },
         status_code=exc.status_code
     )
+
