@@ -1,16 +1,226 @@
-<!doctype html>
-<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SoulNote — ҳисларингизни юборинг</title><link rel="stylesheet" href="/static/style.css"></head>
-<body class="home"><div class="glow g1"></div><div class="glow g2"></div>
-<header class="nav"><a class="brand" href="/">♡ SoulNote</a><span>Ҳисларингизга қанот беринг</span></header>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f6">
+<meta name="description" content="Создавайте особенные письма с фотографиями, видео, музыкой и тёплыми словами.">
+<title>SoulNote — слова от сердца</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="home">
+
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<header class="nav">
+    <a class="brand" href="/">♡ SoulNote</a>
+    <span>Дарите эмоции, которые остаются навсегда</span>
+</header>
+
 <main class="wrap">
-<section class="hero"><div class="eyebrow">✦ YOUR FEELINGS, BEAUTIFULLY DELIVERED ✦</div><h1>Юракдан чиққан<br><em>ҳар бир сўз</em></h1><p>Севги изҳори, табрик ёки шахсий мактуб — мусиқа ва хотиралар билан безатилган махсус саҳифа яратинг.</p><div class="floating-heart">♡</div></section>
-<section class="card form-card"><div class="card-head"><div><small>01 / YOUR LETTER</small><h2>Мактуб яратиш</h2></div><span class="spark">✧</span></div>
-<form action="/create" method="post" enctype="multipart/form-data">
-<div class="grid"><label>Кимга? *<input name="recipient" maxlength="80" placeholder="Масалан, Азиза" required></label><label>Кимдан?<input name="sender" maxlength="80" placeholder="Исминиз"></label></div>
-<label>Мактуб сарлавҳаси *<input name="title" maxlength="120" placeholder="Сенга айтмоқчи бўлган гапларим..." required></label>
-<label>Мактуб тури<select name="kind"><option value="love">❤️ Севги изҳори</option><option value="birthday">🎂 Туғилган кун</option><option value="thanks">🌷 Миннатдорчилик</option><option value="personal">💌 Шахсий мактуб</option><option value="apology">🕊 Кечирим сўраш</option></select></label>
-<label>Дизайн мавзуси<select name="theme"><option value="rose">🌹 Rose — романтик</option><option value="night">🌙 Midnight — тунги осмон</option><option value="gold">✨ Gold — олтин</option><option value="lavender">🪻 Lavender — нозик</option></select></label>
-<label>Мактуб матни *<textarea name="message" rows="7" maxlength="12000" placeholder="Қалбингиздаги гапларни ёзинг..." required></textarea></label>
-<div class="grid"><label class="upload">📷 Расм қўшиш<input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif"><small>JPG, PNG, WEBP, GIF</small></label><label class="upload">🎵 Мусиқа ёки овоз<input type="file" name="audio" accept="audio/*"><small>MP3, WAV, OGG, M4A, WEBM · макс. 20 MB</small></label></div>
-<button class="primary" type="submit">Мактубни яратиш <span>→</span></button><p class="privacy">🔒 Мактуб махсус ҳавола орқали очилади. Ҳаволани фақат ишонган инсонингизга юборинг.</p>
-</form></section><footer>Made with ♡ by SoulNote</footer></main><script src="/static/app.js"></script></body></html>
+
+<section class="hero">
+    <div class="eyebrow">✦ YOUR FEELINGS, BEAUTIFULLY DELIVERED ✦</div>
+    <h1>Слова, идущие<br><em>прямо от сердца</em></h1>
+    <p>
+        Создайте особенное письмо с признанием в любви,
+        поздравлением или искренними словами.
+        Добавьте фотографии, видео и музыку.
+    </p>
+    <div class="floating-heart">♡</div>
+</section>
+
+<section class="card form-card">
+
+<div class="card-head">
+    <div>
+        <small>01 / ВАШЕ ПИСЬМО</small>
+        <h2>Создать письмо</h2>
+    </div>
+    <span class="spark">✧</span>
+</div>
+
+<form id="letterForm" action="/create" method="post" enctype="multipart/form-data">
+
+<div class="grid">
+    <label>
+        Кому? *
+        <input name="recipient" maxlength="80" placeholder="Например, Анна" required>
+    </label>
+
+    <label>
+        От кого?
+        <input name="sender" maxlength="80" placeholder="Ваше имя">
+    </label>
+</div>
+
+<label>
+    Заголовок письма *
+    <input name="title" maxlength="120" placeholder="То, что я давно хотел сказать..." required>
+</label>
+
+<label>
+    Тип письма
+    <select name="kind">
+        <option value="love">❤️ Признание в любви</option>
+        <option value="birthday">🎂 День рождения</option>
+        <option value="thanks">🌷 Благодарность</option>
+        <option value="personal">💌 Личное письмо</option>
+        <option value="apology">🕊 Извинение</option>
+    </select>
+</label>
+
+<div class="grid">
+    <label>
+        Дизайн письма
+        <select name="theme">
+            <option value="rose">🌹 Rose — романтика</option>
+            <option value="night">🌙 Midnight — ночное небо</option>
+            <option value="gold">✨ Gold — золотой стиль</option>
+            <option value="lavender">🪻 Lavender — нежность</option>
+        </select>
+    </label>
+
+    <label>
+        Шаблон письма
+        <select name="template">
+            <option value="classic">Classic — классический</option>
+            <option value="romantic">Romantic — романтический</option>
+            <option value="birthday">Birthday — праздничный</option>
+            <option value="minimal">Minimal — минимализм</option>
+            <option value="elegant">Elegant — элегантный</option>
+            <option value="love">Love — любовь</option>
+            <option value="flowers">Flowers — цветы</option>
+            <option value="night">Night — ночной</option>
+            <option value="memory">Memory — воспоминания</option>
+            <option value="pink">Pink — розовый</option>
+            <option value="gold">Gold — золотой</option>
+            <option value="lavender">Lavender — лавандовый</option>
+            <option value="thanks">Thanks — благодарность</option>
+            <option value="apology">Apology — извинение</option>
+            <option value="special">Special — особенный</option>
+        </select>
+    </label>
+</div>
+
+<label>
+    Фон письма
+    <select name="background">
+        <option value="default">Стандартный</option>
+        <option value="rose">Розовый</option>
+        <option value="stars">Звёздное небо</option>
+        <option value="flowers">Цветочный</option>
+        <option value="sunset">Закат</option>
+        <option value="night">Ночная атмосфера</option>
+        <option value="gold">Золотой</option>
+        <option value="lavender">Лавандовый</option>
+    </select>
+</label>
+
+<label>
+    Открытие письма
+    <select name="opening_style">
+        <option value="envelope">💌 Открытие конверта</option>
+        <option value="simple">Обычное открытие</option>
+    </select>
+</label>
+
+<label>
+    Текст письма *
+    <textarea id="messageInput" name="message" rows="7" maxlength="12000"
+        placeholder="Напишите всё, что подсказывает вам сердце..." required></textarea>
+</label>
+
+<div class="grid">
+
+    <label class="upload">
+        📷 Добавить фотографии
+        <input id="imagesInput" type="file" name="images" multiple
+            accept="image/jpeg,image/png,image/webp,image/gif">
+        <small>До 10 фотографий · JPG, PNG, WEBP, GIF</small>
+    </label>
+
+    <label class="upload">
+        🎬 Добавить видео
+        <input id="videoInput" type="file" name="video"
+            accept="video/mp4,video/webm,video/quicktime">
+        <small>MP4, WEBM, MOV</small>
+    </label>
+
+</div>
+
+<label class="upload">
+    🎵 Музыка или голосовое сообщение
+    <input id="audioInput" type="file" name="audio" accept="audio/*">
+    <small>MP3, WAV, OGG, M4A, WEBM</small>
+</label>
+
+<section class="voice-recorder">
+    <div class="voice-title">🎙️ Собственное голосовое сообщение</div>
+    <p>Запишите тёплые слова своим голосом.</p>
+
+    <div class="voice-controls">
+        <button type="button" id="recordVoice" class="voice-btn">
+            🎙️ Начать запись
+        </button>
+
+        <button type="button" id="stopVoice" class="voice-btn stop" disabled>
+            ⏹ Остановить
+        </button>
+
+        <button type="button" id="resetVoice" class="voice-btn reset" disabled>
+            🔄 Перезаписать
+        </button>
+    </div>
+
+    <div id="voiceStatus" class="hint">
+        Запись пока не начата.
+    </div>
+
+    <audio id="voicePreview" controls hidden></audio>
+    <small>Разрешите доступ к микрофону в браузере.</small>
+</section>
+
+
+
+<div id="mediaStatus" class="hint"></div>
+
+<div class="grid">
+    <button class="secondary" type="button" id="previewButton">
+        👁 Предварительный просмотр
+    </button>
+
+    <button class="primary" type="submit">
+        Создать письмо <span>→</span>
+    </button>
+</div>
+
+<p class="privacy">
+    🔒 Письмо доступно по специальной ссылке.
+    Отправляйте её только тому, кому доверяете.
+</p>
+
+</form>
+</section>
+
+<footer>Made with ♡ by SoulNote</footer>
+</main>
+
+<div id="previewModal" class="preview-modal" hidden>
+    <div class="preview-box">
+        <button type="button" id="closePreview" class="preview-close">✕</button>
+        <div class="eyebrow">SOULNOTE PREVIEW</div>
+        <p id="previewRecipient"></p>
+        <h2 id="previewTitle"></h2>
+        <div id="previewMessage"></div>
+        <p id="previewSender"></p>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
+
+

@@ -1,70 +1,117 @@
 ﻿<!DOCTYPE html>
-<html lang="uz">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff4f6">
     <title>{{ letter["title"] }} — SoulNote</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body class="letter-page theme-{{ letter['theme'] }}">
 
-    <div class="letter-glow"></div>
-    <div class="letter-stars"></div>
-    <div id="particles"></div>
+<div class="letter-glow"></div>
+<div class="letter-stars"></div>
+<div id="particles"></div>
 
-    <main class="letter-wrap">
+<main class="letter-wrap">
 
-        <div class="letter-top">♡ SOULNOTE PRESENTS ♡</div>
+    <div class="letter-top">♡ SOULNOTE PRESENTS ♡</div>
 
-        <div class="envelope-scene">
-            <div class="envelope">
-                <div class="envelope-flap"></div>
-                <div class="envelope-heart">♥</div>
-            </div>
-        </div>
+    <section class="envelope-intro" id="envelopeIntro">
+        <p class="envelope-caption">У вас особенное письмо</p>
 
-        <article class="letter-card">
+        <button class="envelope-button" id="openEnvelope"
+                type="button" aria-label="Открыть письмо">
 
-            <div class="seal">♥</div>
+            <span class="envelope-scene">
+                <span class="envelope">
+                    <span class="envelope-flap"></span>
+                    <span class="envelope-heart">♥</span>
+                </span>
+            </span>
 
-            <div class="eyebrow">A LETTER FOR YOU</div>
+            <span class="envelope-label">Вам письмо</span>
+            <span class="envelope-hint">Нажмите, чтобы открыть ♡</span>
+        </button>
+    </section>
 
-            <p class="to">Азиз {{ letter["recipient"] }},</p>
+    <article class="letter-card" id="letterCard" hidden>
 
-            <h1>{{ letter["title"] }}</h1>
+        <div class="seal">♥</div>
 
-            {% if letter["image"] %}
+        <div class="eyebrow">A LETTER FOR YOU</div>
+
+        <p class="to">Для {{ letter["recipient"] }},</p>
+
+        <h1>{{ letter["title"] }}</h1>
+
+        {% set image_media = media | selectattr("media_type", "equalto", "image") | list %}
+        {% set video_media = media | selectattr("media_type", "equalto", "video") | list %}
+        {% set audio_media = media | selectattr("media_type", "equalto", "audio") | list %}
+
+        {% if image_media %}
+        <div class="memory-gallery">
+            {% for item in image_media %}
             <img class="memory"
-                 src="/uploads/{{ letter['image'] }}"
-                 alt="Махсус хотира">
-            {% endif %}
+                 src="/uploads/{{ item['filename'] }}"
+                 alt="Особенное воспоминание"
+                 loading="lazy">
+            {% endfor %}
+        </div>
+        {% elif letter["image"] %}
+        <img class="memory"
+             src="/uploads/{{ letter['image'] }}"
+             alt="Особенное воспоминание">
+        {% endif %}
 
-            <div class="message">{{ letter["message"] }}</div>
+        <div class="message">{{ letter["message"] }}</div>
 
-            <div class="sign">— {{ letter["sender"] }} ♡</div>
+        {% if video_media %}
+        <div class="letter-media">
+            {% for item in video_media %}
+            <video controls playsinline preload="metadata">
+                <source src="/uploads/{{ item['filename'] }}">
+            </video>
+            {% endfor %}
+        </div>
+        {% endif %}
 
-            {% if letter["audio"] %}
-            <audio id="backgroundMusic"
-                   autoplay
-                   loop
-                   playsinline
-                   preload="auto">
+        {% if letter["sender"] %}
+        <div class="sign">— {{ letter["sender"] }} ♡</div>
+        {% endif %}
+
+        {% if audio_media %}
+        <div class="music">
+            <span>♫ Музыка для вас</span>
+            {% for item in audio_media %}
+            <audio class="letter-audio" controls loop preload="none">
+                <source src="/uploads/{{ item['filename'] }}">
+            </audio>
+            {% endfor %}
+        </div>
+        {% elif letter["audio"] %}
+        <div class="music">
+            <span>♫ Музыка для вас</span>
+            <audio id="backgroundMusic" class="letter-audio"
+                   controls loop preload="none">
                 <source src="/uploads/{{ letter['audio'] }}">
             </audio>
-            {% endif %}
+        </div>
+        {% endif %}
 
-        </article>
+    </article>
 
-        <p class="made">
-            Бу мактуб сиз учун меҳр билан яратилди · SoulNote
-        </p>
+    <p class="made">
+        Это письмо создано для вас с теплом и любовью · SoulNote
+    </p>
 
-        <a class="secondary" href="/">
-            Ўз мактубингизни яратинг
-        </a>
+    <a class="secondary" href="/">
+        Создать своё письмо
+    </a>
 
-    </main>
+</main>
 
-    <script src="/static/app.js"></script>
+<script src="/static/app.js"></script>
 </body>
 </html>
