@@ -923,3 +923,473 @@ a:focus-visible {
 .letter-page .music audio {
     display: none !important;
 }
+
+
+/* ==================================
+   SOULNOTE FOUNDER & ADMINISTRATION
+================================== */
+
+.founder-section {
+    width: 100%;
+    max-width: 760px;
+    margin: 55px auto 25px;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.founder-card {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 24px;
+    text-align: center;
+    border-radius: 24px;
+    border: 1px solid rgba(201, 87, 128, .25);
+    background: linear-gradient(145deg, #241923, #17131b);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .16);
+}
+
+.founder-line {
+    width: 65px;
+    height: 3px;
+    margin: 0 auto 22px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #c95780, #f0b6c9);
+}
+
+.founder-label {
+    color: #d995ae;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.founder-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin: 24px auto 15px;
+    border-radius: 50%;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    background: linear-gradient(135deg, #c95780, #80506e);
+    box-shadow: 0 0 30px rgba(201, 87, 128, .25);
+}
+
+.founder-card h2 {
+    margin: 10px 0;
+    color: #fff0f5;
+    font-family: Georgia, serif;
+    font-size: 29px;
+}
+
+.founder-role {
+    color: #e29ab3;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.founder-description {
+    max-width: 440px;
+    margin: 20px auto;
+    color: #c9b5c0;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.founder-socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.founder-socials a,
+.founder-disabled {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.founder-socials a {
+    color: white;
+    background: linear-gradient(110deg, #c95780, #9c5478);
+    transition: transform .2s ease;
+}
+
+.founder-socials a:hover {
+    transform: translateY(-3px);
+}
+
+.founder-disabled {
+    color: #a995a0;
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.founder-signature {
+    margin-top: 30px;
+    color: #a88c9b;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 480px) {
+    .founder-card {
+        padding: 30px 16px;
+    }
+
+    .founder-card h2 {
+        font-size: 25px;
+    }
+
+    .founder-socials {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* =====================================
+   SOULNOTE AZCOMPANY BLUE FOOTER
+===================================== */
+
+.az-footer {
+    width: 100%;
+    margin-top: 65px;
+    padding: 45px 25px 18px;
+    box-sizing: border-box;
+    color: #eaf4ff;
+    background: linear-gradient(135deg, #071b38, #0b2d59, #06172e);
+    border-top: 2px solid #1877d2;
+    font-family: Arial, sans-serif;
+}
+
+.az-footer-inner {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.soulnote-logo {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 12px;
+    border: 1px solid #3297ff;
+    background: linear-gradient(110deg, #0878df, #164b9b);
+    color: white;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 22px rgba(0, 119, 255, .2);
+}
+
+.az-company-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.az-company-logo span {
+    color: #42a5ff;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.az-company-logo small {
+    color: #d5e9ff;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.az-brand-column p {
+    color: #9db7d5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.az-footer h3 {
+    color: #54aaff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin: 5px 0 20px;
+}
+
+.az-owner-column h2 {
+    color: white;
+    font-size: 23px;
+    margin: 0 0 7px;
+}
+
+.az-founder-role {
+    color: #91bce9;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.az-contact {
+    display: inline-block;
+    color: #dceeff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.az-contact span {
+    color: #49a5ff;
+    margin-right: 7px;
+}
+
+.az-socials {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.az-socials a {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    background: rgba(36, 133, 232, .16);
+    border: 1px solid rgba(80, 166, 255, .35);
+    transition: .25s ease;
+}
+
+.az-socials a:hover {
+    background: #0878df;
+    transform: translateY(-4px);
+}
+
+.az-socials svg {
+    width: 20px;
+    height: 20px;
+    fill: white;
+    stroke: white;
+    stroke-width: 1.8;
+}
+
+.az-socials svg rect,
+.az-socials svg circle:not(.az-fill) {
+    fill: none;
+}
+
+.az-socials svg .az-fill {
+    stroke: none;
+}
+
+.az-links-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.az-links-column a {
+    color: #c1d8f1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.az-links-column a:hover {
+    color: #51aaff;
+    padding-left: 6px;
+}
+
+.az-footer-bottom {
+    max-width: 1150px;
+    margin: 40px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(140, 190, 240, .18);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #91aaca;
+    font-size: 12px;
+}
+
+.az-footer-bottom b {
+    color: #49a5ff;
+}
+
+@media(max-width: 700px) {
+    .az-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .az-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* SOULNOTE PREMIUM FULL BLUE FOOTER */
+.az-footer {
+    width: 100%;
+    margin-top: 65px;
+    padding: 55px 25px 20px;
+    color: #fff !important;
+    background: #052c70 !important;
+    background-image: linear-gradient(135deg,#031d4b,#0647a5,#031d4b) !important;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.az-footer * {
+    box-sizing: border-box;
+}
+
+.az-footer-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.az-logo-company {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #fff;
+}
+
+.az-soulnote-name {
+    margin-top: 25px;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #fff;
+}
+
+.az-tagline {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(255,255,255,.75);
+}
+
+.az-big-logo {
+    margin-top: 25px;
+    font-size: clamp(90px, 13vw, 145px);
+    font-weight: 900;
+    letter-spacing: -12px;
+    line-height: .95;
+    color: #fff;
+    text-shadow: 0 8px 35px rgba(0,0,0,.2);
+}
+
+.az-owner-label {
+    margin-bottom: 17px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #a9d2ff;
+}
+
+.az-owner-column h2 {
+    margin: 0;
+    font-size: 30px;
+    color: #fff;
+}
+
+.az-role {
+    margin: 9px 0 22px;
+    color: rgba(255,255,255,.7);
+    font-size: 15px;
+}
+
+.az-contact {
+    display: inline-block;
+    color: #fff;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+.az-socials {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.az-socials a {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    transition: .3s ease;
+    box-shadow: 0 5px 18px rgba(0,0,0,.18);
+}
+
+.az-socials svg {
+    width: 27px;
+    height: 27px;
+}
+
+.az-whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+.az-instagram {
+    background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+    color: white;
+}
+
+.az-telegram {
+    background: #2AABEE;
+    color: white;
+}
+
+.az-socials a:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.3);
+}
+
+.az-footer-bottom {
+    max-width: 1100px;
+    margin: 45px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 13px;
+    color: rgba(255,255,255,.7);
+}
+
+.az-footer-bottom b {
+    color: #ffb4d0;
+}
+
+@media(max-width:700px) {
+    .az-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .az-big-logo {
+        font-size: 100px;
+    }
+
+    .az-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
